@@ -1,0 +1,89 @@
+/* Règles et valeurs : voir DESIGN.md */
+:root {
+  --accent: #3e6ae1; --accent-fonce: #3457b1;
+  --carbone: #171a20; --graphite: #393c41; --etain: #5c5e62; --nuage: #eeeeee; --argent: #d0d1d2; --cendre: #f4f4f4; --blanc: #fff;
+  --transition: .33s;
+  --encre: var(--carbone); --second: var(--etain); --fond: transparent;
+  font: 400 14px/20px 'Hanken Grotesk Variable', -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--nuage); }
+body { color: var(--encre); }
+/* Depuis la place : barres opaques, blanches en salle éclairée, carbone pendant le film. */
+body[data-fond="sombre"] { --encre: #fff; --second: var(--argent); }
+body[data-fond="image"] { --fond: var(--blanc); }
+body[data-fond="noir"] { --fond: var(--carbone); --encre: #fff; --second: var(--argent); }
+body[data-fond="noir"] #socle button:not(.fort, .lien) { background: #2b2f37; color: #fff; }
+body[data-fond="noir"] #socle button[aria-pressed="true"] { background: #fff; color: var(--carbone); }
+
+#toile { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -4px; }
+#toile.vise { cursor: pointer; }
+#toile.tire { cursor: grabbing; }
+
+button { font: 500 14px/17px inherit; font-family: inherit; min-height: 40px; min-width: 200px; padding: 4px 16px; border: 0; border-radius: 4px; background: var(--cendre); color: var(--graphite); cursor: pointer; white-space: nowrap; transition: background var(--transition), color var(--transition); }
+button:hover { background: var(--nuage); }
+button[aria-pressed="true"] { background: var(--carbone); color: var(--blanc); }
+button.fort { background: var(--accent); color: var(--blanc); }
+button.fort:hover { background: var(--accent-fonce); }
+body[data-fond="clair"] #socle button:not([aria-pressed="true"], .fort) { background: var(--blanc); }
+button.lien { min-width: 0; min-height: 32px; padding: 4px 0; background: none; color: var(--second); font-weight: 400; }
+button.lien:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { position: fixed; inset: 0 0 auto; height: 56px; padding: 0 32px; display: grid; grid-template-columns: 1fr auto; align-items: center; background: var(--fond); color: var(--encre); transition: background var(--transition); }
+h1 { font-size: 17px; line-height: 20px; font-weight: 500; }
+.mention { justify-self: end; color: var(--second); }
+#socle .mention { display: none; }
+
+#hero { position: fixed; inset: 84px 16px auto; text-align: center; pointer-events: none; color: var(--encre); transition: opacity var(--transition); }
+#hero h2 { font-size: 40px; line-height: 48px; font-weight: 500; }
+#hero p { margin-top: 4px; color: var(--second); }
+body[data-fond="image"] #hero, body[data-fond="noir"] #hero { opacity: 0; }
+
+#socle { position: fixed; inset: auto 0 0; min-height: 88px; padding: 16px 32px; display: grid; grid-template-columns: 1fr minmax(220px, 340px) 1fr; gap: 12px 40px; align-items: center; background: var(--fond); color: var(--encre); transition: background var(--transition); }
+.titre { display: flex; align-items: center; gap: 24px; }
+#titre { font-size: 17px; line-height: 20px; font-weight: 500; }
+#sous { margin-top: 4px; color: var(--second); }
+output { font-variant-numeric: tabular-nums; }
+.ligne { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--second); }
+.ligne output { color: var(--encre); font-weight: 500; }
+.choix { display: flex; gap: 4px; }
+#socle .choix button { flex: 1; min-width: 0; min-height: 32px; padding: 4px; }
+.compteur { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.compteur span { margin-right: 12px; }
+#socle .compteur button { min-width: 40px; padding: 0; font-size: 20px; font-weight: 400; }
+.compteur output { width: 32px; text-align: center; font-size: 17px; font-weight: 500; }
+button:disabled { opacity: .4; cursor: default; }
+.actions { display: flex; gap: 16px; justify-content: flex-end; grid-column: -2; }
+
+#bulle { position: fixed; left: 0; top: 0; background: var(--blanc); color: var(--etain); border-radius: 4px; padding: 10px 14px; pointer-events: none; white-space: nowrap; }
+#bulle b { display: block; font-weight: 500; color: var(--carbone); }
+
+dialog { border: 0; padding: 0; margin: auto; width: min(760px, 100vw - 32px); background: var(--blanc); border-radius: 4px; color: var(--carbone); --second: var(--etain); }
+dialog::backdrop { background: rgb(128 128 128 / .65); }
+dialog canvas { width: 100%; display: block; }
+dialog .actions { align-items: center; justify-content: flex-start; padding: 0 40px 36px; }
+dialog .lien { margin-left: auto; }
+
+@media (max-width: 1240px) {
+  #socle { grid-template-columns: 1fr minmax(220px, 300px) auto; gap: 12px 28px; }
+  #socle .actions button { min-width: 150px; }
+  .actions { gap: 8px; }
+}
+@media (max-width: 960px) {
+  header { grid-template-columns: 1fr auto; padding: 0 16px 0 24px; }
+  header .mention { display: none; }
+  #socle .mention { display: block; justify-self: start; }
+  #hero { top: 72px; }
+  #hero h2 { font-size: 30px; line-height: 36px; }
+  #socle { grid-template-columns: 1fr; gap: 14px; padding: 20px 24px 14px; }
+  .actions, .mention { grid-column: 1; }
+  .compteur { justify-content: flex-start; }
+  .compteur span { margin-right: auto; }
+  #socle .actions button { flex: 1; min-width: 0; padding: 4px 8px; }
+  dialog .actions { flex-wrap: wrap; padding: 0 20px 20px; gap: 8px; }
+  dialog .actions button:not(.lien) { flex: 1 1 140px; min-width: 0; }
+  dialog .lien { margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

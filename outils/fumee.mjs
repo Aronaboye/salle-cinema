@@ -1,0 +1,22 @@
+// Parcours complet en conditions réelles : node outils/fumee.mjs [adresse]. Échoue à la moindre erreur.
+import { chromium } from 'playwright-core';
+const base = process.argv[2] ?? 'http://localhost:4340/';
+const nav = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const p = await nav.newPage({ viewport: { width: 1440, height: 810 } }), erreurs = [];
+p.on('pageerror', (e) => erreurs.push(e.message)); p.on('console', (m) => m.type() === 'error' && erreurs.push(m.text()));
+const lire = async (id, motif) => { const t = await p.textContent(id); if (!motif.test(t)) erreurs.push(`${id} : « ${t} » ne suit pas ${motif}`); };
+const ips = (s) => p.evaluate((s) => new Promise((r) => { let n = 0; const t0 = performance.now(), f = () => { n++; performance.now() - t0 < s * 1000 ? requestAnimationFrame(f) : r(Math.round(n / s)); }; requestAnimationFrame(f); }), s);
+await p.goto(base); await p.waitForTimeout(1500);
+console.log('images par seconde, maquette :', await ips(2));
+await p.click('#plus'); await p.click('#plus'); await lire('#nombre', /^4$/);
+await p.click('#bonnes'); await p.click('#trouver'); await p.waitForTimeout(3200); await lire('#titre', /^Rang [A-N], places \d+ à \d+$/);
+await p.click('[data-devant=foulard]'); await lire('#cache', /^Cache \d+ % de l'écran$/);
+await p.click('[data-devant=personne]'); await lire('#cache', /tout l'écran/);
+await p.click('#seance'); await p.waitForTimeout(2500); await lire('#seance', /Rallumer/);
+console.log('images par seconde, pendant le film :', await ips(2));
+await p.click('#prendre'); await p.waitForTimeout(400); await p.click('#fermer');
+const lien = p.url(); await p.click('#retour'); await p.waitForTimeout(2600); await lire('#titre', /pirogues/);
+await p.focus('#toile'); await p.keyboard.press('ArrowUp'); await p.keyboard.press('ArrowUp'); await lire('#bulle', /^Rang G/);
+await p.goto('about:blank'); await p.goto(lien); await p.waitForTimeout(3500); await lire('#titre', /^Rang [A-N], places \d+ à \d+$/);
+await nav.close();
+console.log(erreurs.length ? erreurs.slice(0, 5) : 'Parcours complet sans erreur'); process.exit(erreurs.length ? 1 : 0);

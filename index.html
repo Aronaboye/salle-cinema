@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salle de cinéma en 3D, par Arona Boye</title>
+<meta name="description" content="Choisis ta place, assieds-toi, lance le film et vois ce que cache la personne de devant. Démo, salle fictive.">
+<meta name="author" content="Arona Boye">
+<link rel="icon" href="data:,">
+</head>
+<body data-fond="clair">
+<canvas id="toile" tabindex="0" aria-label="Salle de cinéma en 3D. Les flèches passent d'un siège à l'autre, Entrée pour s'asseoir."></canvas>
+
+<header>
+  <h1>Arona Boye</h1>
+  <p class="mention">Démo, salle, film et prix fictifs</p>
+</header>
+
+<div id="hero">
+  <h2>Salle de cinéma</h2>
+  <p>Choisis ta place</p>
+</div>
+
+<div id="bulle" role="status" hidden></div>
+
+<section id="socle" aria-label="Choix de la place">
+  <div class="titre">
+    <button id="retour" class="lien" hidden>Retour</button>
+    <div>
+      <p id="titre"></p>
+      <p id="sous"></p>
+    </div>
+  </div>
+  <div id="blocNombre" class="compteur" role="group" aria-label="Nombre de places côte à côte">
+    <span>Places côte à côte</span>
+    <button id="moins" aria-label="Une place de moins">−</button>
+    <output id="nombre"></output>
+    <button id="plus" aria-label="Une place de plus">+</button>
+  </div>
+  <div id="blocDevant" hidden>
+    <p class="ligne"><span id="qui">Assis devant toi</span> <output id="cache"></output></p>
+    <div class="choix" role="group" aria-labelledby="qui">
+      <button data-devant="personne">Personne</button>
+      <button data-devant="moyen">Moyen</button>
+      <button data-devant="grand">Grand</button>
+      <button data-devant="foulard">Foulard</button>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="bonnes" aria-pressed="false">Voir les bonnes places</button>
+    <button id="trouver" class="fort"></button>
+    <button id="seance" aria-pressed="false" hidden></button>
+    <button id="prendre" class="fort" hidden></button>
+  </div>
+  <p class="mention">Démo, salle, film et prix fictifs</p>
+</section>
+
+<dialog id="billet" aria-label="Ton billet de démonstration">
+  <canvas id="dessin" role="img"></canvas>
+  <div class="actions">
+    <button id="telecharger" class="fort">Télécharger le billet</button>
+    <button id="copier">Copier le lien</button>
+    <button id="fermer" class="lien">Fermer</button>
+  </div>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
